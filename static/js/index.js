@@ -1,8 +1,3 @@
-const teaser = document.querySelector('#teaser');
-if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-  teaser.play().catch(() => {}); // Native controls remain available if autoplay is blocked.
-}
-
 const comparison = document.querySelector('#comparison');
 const datasets = document.querySelectorAll('.datasets a');
 for (const link of datasets) {

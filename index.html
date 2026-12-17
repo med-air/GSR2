@@ -7,8 +7,8 @@
   <meta name="description" content="GSR² uses camera-mounted lighting to recover endoscopic scene geometry. Read the IROS 2025 paper, explore the code and download 23 pretrained checkpoints.">
   <link rel="canonical" href="https://med-air.github.io/GSR2/">
   <link rel="icon" href="./static/images/icon.png">
-  <link rel="stylesheet" href="./static/css/index.css?v=2">
-  <script defer src="./static/js/index.js?v=2"></script>
+  <link rel="stylesheet" href="./static/css/index.css?v=3">
+  <script defer src="./static/js/index.js?v=3"></script>
   <!-- Global site tag (gtag.js) - Google Analytics -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
   <script>
@@ -51,24 +51,18 @@
       </a>
       <a href="https://huggingface.co/chengkunli96/GSR2">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12 M7 10l5 5 5-5 M3 15v5h18v-5"/></svg>
-        23 Checkpoints
+        Models
       </a>
       <a href="#BibTeX">BibTeX</a>
     </nav>
   </header>
 
   <main>
-    <figure class="teaser">
-      <video id="teaser" controls muted loop playsinline aria-label="3DGS and GSR² on four C3VD and SCARED scenes">
-        <source src="./assets/videos/teaser-mobile.mp4" type="video/mp4" media="(max-width: 720px)">
-        <source src="./assets/videos/teaser.mp4" type="video/mp4">
-        <a href="./assets/videos/teaser.mp4">Download the comparison video</a>
-      </video>
-      <figcaption>
-        Each divider separates <strong>3DGS</strong> (7k steps, left) from <strong>GSR²</strong> (20k steps, right).
-        The two methods share the same camera path and depth scale within each scene.
-      </figcaption>
-    </figure>
+    <p class="tldr">
+      <strong>TL;DR</strong>
+      GSR² uses changes in shading as the endoscope moves to estimate depth and surface normals more accurately.
+      It models reflectance during training and renders novel views with standard 3D Gaussian Splatting.
+    </p>
 
     <section>
       <h2>Abstract</h2>
@@ -77,7 +71,7 @@
 
     <section>
       <h2>Method</h2>
-      <p>In an endoscope, the light moves with the camera. GSR² uses the resulting changes in brightness to constrain the geometry of the scene.</p>
+      <p>The endoscope’s light moves with the camera. As the distance to a surface changes, so does the amount of light reaching it. GSR² models this effect for each Gaussian.</p>
       <a href="./assets/images/method.png">
         <img src="./assets/images/method.png" width="4491" height="1530" loading="lazy" alt="The radiance and reflectance branches share Gaussian geometry during training.">
       </a>
@@ -124,7 +118,7 @@
   </main>
 
   <footer>
-    <p>The teaser shows our renderings of <a href="https://durrlab.github.io/C3VD/">C3VD</a> by Bobrow et al. (<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>) and <a href="https://endovissub2019-scared.grand-challenge.org/">SCARED</a> (EndoVis 2019).</p>
+    <p>The comparison videos use <a href="https://durrlab.github.io/C3VD/">C3VD</a> by Bobrow et al. (<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>), <a href="https://endovissub2019-scared.grand-challenge.org/">SCARED</a> (EndoVis 2019) and <a href="https://doi.org/10.5522/04/24077763.v1">SimCol3D</a> by Rau et al. (<a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>).</p>
     <p>Website adapted from <a href="https://github.com/nerfies/nerfies.github.io">Nerfies</a> and licensed under <a rel="license" href="https://creativecommons.org/licenses/by-sa/4.0/">CC BY-SA 4.0</a>.</p>
   </footer>
 </body>

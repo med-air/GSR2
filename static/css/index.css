@@ -49,19 +49,27 @@ nav a {
 nav a:hover { background: var(--accent); }
 nav svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
 
-figure { margin: 0; }
+p.tldr {
+  box-sizing: border-box;
+  margin-block: 0;
+  border-left: 3px solid var(--accent);
+  padding: .9rem 1.2rem;
+  background: #f1f8f8;
+  text-wrap: pretty;
+}
+.tldr strong { color: var(--accent); margin-right: .45rem; }
+
 video, img { display: block; width: 100%; height: auto; }
 video { border-radius: 10px; background: #101622; }
-#teaser { aspect-ratio: 1072 / 370; }
 #comparison { aspect-ratio: 2160 / 1008; }
-figcaption, .caption {
+.caption {
   text-align: center;
   color: var(--muted);
   margin: .85rem auto 0;
   font-size: .94rem;
   text-wrap: balance;
 }
-section, footer, figcaption { max-width: 880px; margin-inline: auto; }
+section, footer, .tldr { max-width: 880px; margin-inline: auto; }
 section { position: relative; margin-top: 2.6rem; }
 h2 { font-size: 1.65rem; letter-spacing: -.03em; margin: 0 0 .6rem; line-height: 1.35; }
 p { margin: .6rem 0; }
@@ -94,7 +102,6 @@ footer { border-top: 1px solid var(--rule); color: var(--muted); margin-top: 3re
   .authors { column-gap: .7rem; font-size: 1rem; }
   nav { gap: .4rem; }
   nav a { font-size: .85rem; padding: .5rem .8rem; }
-  #teaser { aspect-ratio: 548 / 740; max-width: 548px; margin: auto; }
   section { margin-top: 2rem; }
 }
 
